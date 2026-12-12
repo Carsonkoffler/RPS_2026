@@ -942,8 +942,8 @@
             return welcomeData ? !welcomeData.passed_speed_check : false;
         }
     };
-    //timeline.push(welcome);
-    //timeline.push(screenout_node);
+    timeline.push(welcome);
+    timeline.push(screenout_node);
     
     //computer name
     var computerName = 
@@ -952,12 +952,11 @@
     document.getElementById("opponent-label").textContent = computerName;
     
     //fullscreen 
-    /*
     timeline.push({
         type: jsPsychFullscreen, 
         fullscreen_mode: true
     });
-    */ 
+    
 
     //Practice Round => Instructions and Game 
     //instructions
@@ -2980,7 +2979,7 @@
             { prompt: `Helping ${computerName} if they needed help`, name: "dv_TAR_pos_helping" },
             { prompt: `Making things more difficult for ${computerName}`, name: "dv_TAR_neg_make_difficult" },
 
-            { prompt: `Complementing ${computerName}`, name: "dv_TAR_pos_complement" },
+            { prompt: `Complimenting ${computerName}`, name: "dv_TAR_pos_compliment" },
             { prompt: `Insulting ${computerName}`, name: "dv_TAR_neg_insult" },
             
             { prompt: `Doing a favor for ${computerName}`, name: "dv_TAR_pos_favor" },
