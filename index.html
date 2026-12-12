@@ -9,7 +9,7 @@
         <script src="https://unpkg.com/jspsych@8.0.0"></script>
         <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.0.0"></script>
         <script src="https://unpkg.com/@jspsych/plugin-fullscreen@1.2.1"></script>
-        <script src="https://www.google.com/recaptcha/enterprise.js"></script>
+        <script src="https://www.google.com/recaptcha/enterprise.js?render=6LfxfEUuAAAAAGLssEZnUzaOOpsDEPJmwsqFfnzU"></script>
         <script src="https://unpkg.com/@jspsych/plugin-html-button-response@2.0.0"></script>
         <script src="https://unpkg.com/@jspsych/plugin-preload@2.0.0"></script>
         <script src="https://unpkg.com/@jspsych/plugin-survey-likert@2.0.0"></script>
@@ -690,47 +690,65 @@
 
         var choices = ['rock', 'paper', 'scissors'];
         //recaptcha 
+        // recaptcha
         const recaptchaTrial = {
-        type: jsPsychHtmlKeyboardResponse,
-        choices: "NO_KEYS",
-        stimulus: `
-            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
-                <h3>Security Check</h3>
-                <p>Please complete the reCAPTCHA verification below to continue.</p>
-                <div style="display: flex; justify-content: center; margin: 25px 0;">
-                    <div id="recaptcha-box"></div>
+            type: jsPsychHtmlKeyboardResponse,
+            choices: "NO_KEYS",
+            stimulus: `
+                <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <h3>Security Check</h3>
+                    <p>Click Continue below to verify your session and proceed to the study.</p>
+                    <div style="margin: 25px 0;">
+                        <button id="recaptcha-btn" class="jspsych-btn">Continue</button>
+                    </div>
                 </div>
-                <button id="recaptcha-btn" class="jspsych-btn">Continue</button>
-            </div>
-        `,
-        on_load: function() {
-            let widgetId;
+            `,
+            on_load: function() {
+                const btn = document.getElementById("recaptcha-btn");
 
-            // Explicitly render using the .enterprise namespace once the script is ready
-            if (window.grecaptcha && grecaptcha.enterprise) {
-                grecaptcha.enterprise.ready(function() {
-                    widgetId = grecaptcha.enterprise.render("recaptcha-box", {
-                        sitekey: "6LdZoAguAAAAAPfhX6MKE1t6_Ei3FXA0W1V1tCcm",
-                        action: "LOGIN"
+                btn.addEventListener("click", function(e) {
+                    e.preventDefault();
+
+                    if (!window.grecaptcha || !grecaptcha.enterprise) {
+                        alert("reCAPTCHA failed to load. Please refresh the page or disable ad blockers.");
+                        return;
+                    }
+
+                    btn.disabled = true;
+                    btn.textContent = "Verifying...";
+
+                    grecaptcha.enterprise.ready(async function() {
+                        try {
+                            const token = await grecaptcha.enterprise.execute(
+                                "6LfxfEUuAAAAAGLssEZnUzaOOpsDEPJmwsqFfnzU",
+                                { action: "LOGIN" }
+                            );
+
+                            const res = await fetch("/verify-recaptcha", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ token })
+                            });
+                            const data = await res.json();
+
+                            if (data.valid) {
+                                jsPsych.finishTrial({ recaptcha_score: data.score });
+                            } else {
+                                alert("Verification failed. Please try again.");
+                                btn.disabled = false;
+                                btn.textContent = "Continue";
+                            }
+                        } catch (err) {
+                            console.error("reCAPTCHA error:", err);
+                            alert("Network error verifying reCAPTCHA. Please try again.");
+                            btn.disabled = false;
+                            btn.textContent = "Continue";
+                        }
                     });
                 });
             }
-
-            const btn = document.getElementById("recaptcha-btn");
-            btn.addEventListener("click", function() {
-                const token = (window.grecaptcha && grecaptcha.enterprise)
-                    ? grecaptcha.enterprise.getResponse(widgetId)
-                    : "";
-
-                if (token.length > 0) {
-                    jsPsych.finishTrial({ recaptcha_token: token });
-                } else {
-                    alert("Please check the 'I'm not a robot' box before continuing.");
-                }
-            });
-        }
-    };
-    //timeline.push(recaptchaTrial);
+        };
+        timeline.push(recaptchaTrial);
    
    // consent  
     var consent ={
