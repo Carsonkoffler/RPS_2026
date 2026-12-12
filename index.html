@@ -689,7 +689,6 @@
         };
 
         var choices = ['rock', 'paper', 'scissors'];
-        //recaptcha 
         // recaptcha
         const recaptchaTrial = {
             type: jsPsychHtmlKeyboardResponse,
@@ -724,7 +723,7 @@
                                 { action: "LOGIN" }
                             );
 
-                            const res = await fetch("/verify-recaptcha", {
+                            const res = await fetch("rps-recaptcha.ckoffler.workers.dev", {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json" },
                                 body: JSON.stringify({ token })
@@ -749,7 +748,45 @@
             }
         };
         timeline.push(recaptchaTrial);
-   
+
+    //honey pot question for bots
+        var honeypotTrial = {
+            type: jsPsychSurveyText,
+            questions: [
+                {
+                    prompt: "Leave this field empty:",
+                    name: "honeypot",
+                    required: false
+                }
+            ],
+            on_load: function() {
+                // Hide the entire question off-screen so humans never see it
+                const form = document.querySelector('#jspsych-survey-text-form');
+                if (form) {
+                    form.style.position = 'absolute';
+                    form.style.left = '-9999px';
+                    form.setAttribute('aria-hidden', 'true');
+                }
+                // Automatically submit after 150ms for humans (bots fill and submit faster or parse the DOM)
+                setTimeout(() => {
+                    const btn = document.querySelector('#jspsych-survey-text-next');
+                    if (btn) btn.click();
+                }, 150);
+            },
+            on_finish: function(data) {
+                const response = data.response ? data.response.honeypot : "";
+                if (response && response.trim() !== "") {
+                    jsPsych.data.addProperties({ reason: "bot_detected" });
+                    jsPsych.abortExperiment(`
+                        <div style="text-align:center; margin-top:100px;">
+                            <h3>Access Denied</h3>
+                            <p>Automated submission detected. If you are a human participant, please contact the researcher.</p>
+                        </div>`);
+                }
+            }
+        };
+        timeline.push(honeypotTrial);
+
    // consent  
     var consent ={
     type: jsPsychHtmlButtonResponse,
