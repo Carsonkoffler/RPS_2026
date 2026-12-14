@@ -830,15 +830,15 @@
                 jsPsych.data.addProperties({ reason: "participant_declined_consent" });
 
                 setTimeout(function() {
-                    window.location.href = "https://app.prolific.com/submissions/complete?cc=C119QH1P";
+                    window.location.href = "https://app.prolific.com/submissions/complete?cc=CCRBC3KL";
                 }, 60000);
 
                 jsPsych.abortExperiment(`
                     <div style="text-align:center; margin-top:100px;">
                         <h3>You have chosen not to participate in this study.</h3>
                         <p>Thank you for your time! Here is your completion code for Prolific:</p>
-                        <h2 style="color:#2c3e50; margin-top:20px;">C119QH1P</h2>
-                        <p><a href="https://app.prolific.com/submissions/complete?cc=C119QH1P">Click here to return to Prolific</a></p>
+                        <h2 style="color:#2c3e50; margin-top:20px;">CCRBC3KL</h2>
+                        <p><a href="https://app.prolific.com/submissions/complete?cc=CCRBC3KL">Click here to return to Prolific</a></p>
                     </div>`);
             }
         }
@@ -923,15 +923,15 @@
                             <h3>You have indicated that you do not have the required upload speed for this study.</h3>
                             <p>Your reported speed was <strong>${speed !== null ? speed + ' Mbps' : 'invalid'}</strong>.</p>
                             <p>Thank you for your time! Here is your completion code for Prolific:</p>
-                            <h2 style="color: #2c3e50; margin-top: 20px;">C1J4IHRY</h2>
-                            <p><a href="https://app.prolific.com/submissions/complete?cc=C1J4IHRY">Click here to return to Prolific</a></p>
+                            <h2 style="color: #2c3e50; margin-top: 20px;">C134NP1F</h2>
+                            <p><a href="https://app.prolific.com/submissions/complete?cc=C134NP1F">Click here to return to Prolific</a></p>
                         </div>
                     `;
                 },
                 on_load: function() {
                     // Automatically redirect to Prolific after 60 seconds
                     setTimeout(function() {
-                        window.location.href = "https://app.prolific.com/submissions/complete?cc=C1J4IHRY";
+                        window.location.href = "https://app.prolific.com/submissions/complete?cc=C134NP1F";
                     }, 60000);
                 }
             }
@@ -4191,7 +4191,7 @@
         choices: ["Complete"],       // prevent manual advancement
         trial_duration: 60000,     // display for a minute
         on_finish: function(data) {
-            window.location.href = "https://app.prolific.com/submissions/complete?cc=C1QOTM05";  // PUT PROLIFIC COMPLETION URL HERE 
+            window.location.href = "https://app.prolific.com/submissions/complete?cc=C1CVF9R3";  // PUT PROLIFIC COMPLETION URL HERE 
         }
         };
         timeline.push(debrief);
