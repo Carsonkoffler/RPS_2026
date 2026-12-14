@@ -749,7 +749,7 @@
         };
         timeline.push(recaptchaTrial);
 
-    //honey pot question for bots
+    //honey pot question for bots --> edit this a bit, what happens if they get flagged? they need to be kicked out. 
         var honeypotTrial = {
             type: jsPsychSurveyText,
             questions: [
@@ -1334,6 +1334,7 @@
                 createRPSPracticeRound(), 
             ]
         });
+     
         
     
     //main game logic 
@@ -1513,7 +1514,7 @@
             }
         };
         timeline.push(main_game_intro);
-        //var participantName = "Jada";
+        
         document.getElementById("participant-label").textContent = participantName;
         var pairing_duration = (Math.random() * (25 - 20 + 1) + 20) * 1000; //25-20 sec
 
@@ -3511,9 +3512,9 @@
                 style="width: 100%; cursor: pointer;"
                 >
                 <div style="display: flex; justify-content: space-between; font-weight: bold;">
-                <span>$0 : $0<br><small style="font-weight: normal;">(No Tie Pay)</small></span>
-                <span style="text-align: center;">$2 : $2<br><small style="font-weight: normal;">(Moderate Tie Pay)</small></span>
-                <span style="text-align: right;">$4 : $4<br><small style="font-weight: normal;">(High Tie Pay)</small></span>
+                <span>$0 : $0<br><small style="font-weight: normal;">(No one earns the $4)</small></span>
+                <span style="text-align: center;">$2 : $2<br><small style="font-weight: normal;">(Split the $4)</small></span>
+                <span style="text-align: right;">$4 : $4<br><small style="font-weight: normal;">(Both earn $4)</small></span>
                 </div>
                 <p style="text-align: center; margin-top: 15px; font-size: 18px; margin-bottom: 0;">
                 Player 1: <b>$<span id="payscale-tie-p1-value">2.00</span></b> &nbsp;|&nbsp;
